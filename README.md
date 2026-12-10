@@ -224,7 +224,7 @@ GitHub-hosted Linux, Windows and macOS runners, on x64 and arm64. Self-hosted ru
 
 ## Upgrading from 2.1
 
-`@v2` now points to this version, so your workflow keeps working unchanged. What changed:
+`@v2` now points to 2.2, so your workflow keeps working unchanged. What changed:
 
 - `workdir` is applied. Up to 2.1.2 it was ignored and commands ran in the repository root.
 - The key is no longer passed on the command line or saved on the runner. The CLI reads it from `SQUARECLOUD_API_KEY`.
