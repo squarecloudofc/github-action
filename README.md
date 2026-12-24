@@ -1,12 +1,30 @@
-<div align="center">
-  <img alt="Square Cloud Banner" src="https://cdn.squarecloud.app/png/github-readme.png">
-</div>
+<p align="center">
+  <a href="https://github.com/marketplace/actions/square-cloud-action"><img alt="Deploy to Square Cloud with GitHub Actions" src="https://cdn.squarecloud.app/png/github/cover/github-action.png" width="100%"></a>
+</p>
 
-<h1 align="center">Square Cloud Action</h1>
+<h1 align="center">Deploy to Square Cloud with GitHub Actions</h1>
 
-<p align="center">Deploy to Square Cloud from GitHub Actions. The action installs the <a href="https://github.com/squarecloudofc/cli">Square Cloud CLI</a> on the runner and runs any of its commands.</p>
+<p align="center">The official GitHub Action to ship any project to <a href="https://squarecloud.app/en">Square Cloud</a>, the all-in-one cloud hosting platform, on every push, release or manual run. It installs the <a href="https://github.com/squarecloudofc/cli">Square Cloud CLI</a> on the runner and runs any of its commands.</p>
+
+<p align="center">
+  <a href="https://github.com/marketplace/actions/square-cloud-action">GitHub Marketplace</a> ·
+  <a href="https://docs.squarecloud.app/en/cli-reference/ci-cd">CI/CD guide</a> ·
+  <a href="https://github.com/squarecloudofc/github-action/releases">Releases</a>
+</p>
+
+<table>
+<tr>
+<td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.squarecloud.app/png/github/tile/commits-dark.png"><img alt="Commits on two branches" src="https://cdn.squarecloud.app/png/github/tile/commits-light.png" width="100%"></picture><br><b>On every push</b><br>Merge, and the new version goes online.</td>
+<td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.squarecloud.app/png/github/tile/lock-dark.png"><img alt="A padlock" src="https://cdn.squarecloud.app/png/github/tile/lock-light.png" width="100%"></picture><br><b>Key protected</b><br>Masked in the logs, never written to disk.</td>
+<td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.squarecloud.app/png/github/tile/rack-dark.png"><img alt="A rack of servers" src="https://cdn.squarecloud.app/png/github/tile/rack-light.png" width="100%"></picture><br><b>Any runner</b><br>Linux, Windows and macOS, x64 and arm64.</td>
+</tr>
+</table>
+
+**On this page:** [Quick start](#quick-start) · [Inputs](#inputs) · [Examples](#examples) · [Choosing what gets uploaded](#choosing-what-gets-uploaded) · [Running the CLI in a workflow](#running-the-cli-in-a-workflow) · [Supported runners](#supported-runners) · [Security](#security) · [Upgrading from 2.1](#upgrading-from-21)
 
 ## Quick start
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.squarecloud.app/png/github/band/actionquick-dark.png"><img alt="The key, the workflow and the application online" src="https://cdn.squarecloud.app/png/github/band/actionquick-light.png" width="100%"></picture></p>
 
 1. Create an API key at [squarecloud.app/account/security](https://squarecloud.app/account/security) and save it as a repository secret named `SQUARECLOUD_API_KEY` (Settings > Secrets and variables > Actions > Secrets).
 2. Copy your application ID from its dashboard page, or from `squarecloud app list`, and save it as a repository variable named `SQUARECLOUD_APP_ID` (same page, Variables tab).
@@ -33,6 +51,8 @@ jobs:
 
 Every push to `main` now sends the repository to your application and restarts it. Keep the `actions/checkout` step: without it, the runner has no files to send.
 
+No build or test step before the deploy? You can also [link the repository to your application](https://docs.squarecloud.app/en/cli-reference/github-deploys) and skip the workflow.
+
 ## Inputs
 
 | Input | Required | Default | Description |
@@ -45,6 +65,8 @@ Every push to `main` now sends the repository to your application and restarts i
 
 ## What the action does
 
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.squarecloud.app/png/github/band/actionsteps-dark.png"><img alt="Downloads the CLI, checks it and runs your command" src="https://cdn.squarecloud.app/png/github/band/actionsteps-light.png" width="100%"></picture></p>
+
 1. Downloads the CLI build for the runner's system from the [CLI releases](https://github.com/squarecloudofc/cli/releases), checks it against the release's `checksums.txt` and adds it to the `PATH`. Self-hosted runners keep it in their tool cache.
 2. Masks the key in the logs and sets `SQUARECLOUD_API_KEY` for the rest of the job. The CLI reads the key from this variable, so nothing is written to the runner's disk.
 3. Runs `squarecloud <command>` in `workdir`. If the command fails, the step fails.
@@ -54,6 +76,8 @@ Every push to `main` now sends the repository to your application and restarts i
 Snippets that are not a full workflow show only the steps; keep `actions/checkout` before them.
 
 ### Staging and production
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.squarecloud.app/png/github/band/staging-dark.png"><img alt="Each branch goes to its own application" src="https://cdn.squarecloud.app/png/github/band/staging-light.png" width="100%"></picture></p>
 
 Pushes to `main` go to production and pushes to `develop` to staging. The run button in the Actions tab deploys the chosen branch by hand, and `concurrency` makes deploys of the same branch wait for each other instead of overlapping.
 
@@ -81,6 +105,8 @@ jobs:
 ```
 
 ### Several applications in one repository
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.squarecloud.app/png/github/band/several-dark.png"><img alt="One repository, several applications" src="https://cdn.squarecloud.app/png/github/band/several-light.png" width="100%"></picture></p>
 
 Each folder is its own application, with its own `squarecloud.app` and `squarecloud.ignore`. `fail-fast: false` keeps one failed deploy from cancelling the others.
 
@@ -116,6 +142,8 @@ Square Cloud accepts only a few large uploads at a time from one account. With m
 
 ### Deploy when a release is published
 
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.squarecloud.app/png/github/band/release-dark.png"><img alt="A published release goes online" src="https://cdn.squarecloud.app/png/github/band/release-light.png" width="100%"></picture></p>
+
 Only the code of a published release reaches the application; pushes and drafts do not.
 
 ```yaml
@@ -138,6 +166,8 @@ jobs:
 ```
 
 ### Environment variables from secrets
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.squarecloud.app/png/github/band/secrets-dark.png"><img alt="Secrets become environment variables" src="https://cdn.squarecloud.app/png/github/band/secrets-light.png" width="100%"></picture></p>
 
 Keep tokens and passwords in GitHub secrets and send them to the application before each deploy. `env set` adds or updates only the variables it lists, and the restart after the commit loads them.
 
@@ -191,6 +221,8 @@ With `install-only`, the CLI and its key stay available to the next steps of the
 
 ## Choosing what gets uploaded
 
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.squarecloud.app/png/github/band/ignore-dark.png"><img alt="The rules decide what goes into the zip" src="https://cdn.squarecloud.app/png/github/band/ignore-light.png" width="100%"></picture></p>
+
 `commit`, `upload` and `zip` send the folder without what `squarecloud.ignore`, in the folder's root, lists. It uses gitignore syntax, and `.gitignore` itself is not read.
 
 The CLI always leaves out `node_modules`, `.git`, `.github`, `.vscode`, `package-lock.json`, `pnpm-lock.yaml` and `yarn.lock`. To send one of them, re-include it with `!`:
@@ -205,6 +237,8 @@ The [CLI documentation](https://github.com/squarecloudofc/cli#ignoring-files) ha
 
 ## Running the CLI in a workflow
 
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.squarecloud.app/png/github/band/clici-dark.png"><img alt="Any CLI command inside the workflow" src="https://cdn.squarecloud.app/png/github/band/clici-light.png" width="100%"></picture></p>
+
 - `commit --restart` restarts the application after the upload, and starts it if it was stopped. Without `--restart`, the new files only run after the next restart.
 - `commit` without an application ID uses the `ID=` line of the `squarecloud.app` in `workdir`, so `command: commit --restart` is enough once that line is there.
 - Commands that change or delete data (`app delete`, `env replace`, `snapshot restore`, ...) ask for confirmation. A workflow has no terminal to answer, so add `-y`; without it, the command exits with code 1 and changes nothing.
@@ -216,6 +250,8 @@ The [CLI documentation](https://github.com/squarecloudofc/cli#ignoring-files) ha
 GitHub-hosted Linux, Windows and macOS runners, on x64 and arm64. Self-hosted runners also work on Linux (x64, arm64, x86, ARMv7), Windows (x64, arm64, x86) and macOS (Intel and Apple silicon), with a runner version that supports `node24` actions.
 
 ## Security
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.squarecloud.app/png/github/band/security-dark.png"><img alt="The key stays protected" src="https://cdn.squarecloud.app/png/github/band/security-light.png" width="100%"></picture></p>
 
 - Keep the key in a secret, never in the workflow file. The action masks it in the logs.
 - Give each repository its own key, so you can revoke one without touching the others.
@@ -246,3 +282,11 @@ npm run build
 ```
 
 Commit the rebuilt `dist/` with your change; the Check dist workflow fails when it is out of date.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
+
+<p align="center">
+  <a href="https://squarecloud.app/en/signup"><img alt="Square Cloud: all-in-one cloud hosting. Applications, databases, storage, network and AI in one place" src="https://cdn.squarecloud.app/png/github/cover/footer-en.png" width="100%"></a>
+</p>
