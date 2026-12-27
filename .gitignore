@@ -95,6 +95,7 @@ typings/
 Thumbs.db
 
 # Ignore built ts files
+build/
 __tests__/runner/*
 
 # IDE files

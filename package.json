@@ -10,7 +10,7 @@
     "node": ">=24"
   },
   "scripts": {
-    "build": "ncc build src/index.ts --license licenses.txt",
+    "build": "tsc && ncc build build/index.js --license licenses.txt",
     "test": "node --test src/*.test.ts"
   },
   "exports": {
@@ -26,12 +26,13 @@
   "dependencies": {
     "@actions/core": "^3.0.1",
     "@actions/exec": "^3.0.0",
+    "@actions/http-client": "^4.0.1",
     "@actions/tool-cache": "^4.0.0"
   },
   "devDependencies": {
     "@types/node": "^24.19.5",
-    "@vercel/ncc": "^0.45.0",
-    "typescript": "^6.0.3"
+    "@vercel/ncc": "^0.45.1",
+    "typescript": "^7.1.2"
   },
   "type": "module"
 }

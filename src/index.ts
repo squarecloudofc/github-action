@@ -2,8 +2,8 @@ import * as core from "@actions/core";
 import * as exec from "@actions/exec";
 import { dirname } from "node:path";
 
-import { install, resolveVersion } from "./cli.js";
-import { getInputs } from "./context.js";
+import { install, resolveVersion } from "./cli.ts";
+import { getInputs } from "./context.ts";
 
 async function run(): Promise<void> {
   const { token, command, version, workdir, installOnly } = getInputs();
@@ -14,8 +14,9 @@ async function run(): Promise<void> {
   core.addPath(dirname(binary));
   core.info(`Square Cloud CLI ${resolved} is on the PATH`);
 
-  // The CLI reads its key from this variable: nothing is written to the
-  // runner's disk, and later steps of this job can run `squarecloud` too.
+  // The CLI reads its key from this variable, so it saves no login file, and
+  // later steps of this job can run `squarecloud` too. The runner hands the
+  // variable over in a temporary file of its own, which it deletes.
   core.exportVariable("SQUARECLOUD_API_KEY", token);
 
   if (installOnly) return;

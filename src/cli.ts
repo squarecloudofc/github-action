@@ -1,23 +1,27 @@
 import * as core from "@actions/core";
+import { HttpClient } from "@actions/http-client";
 import * as tc from "@actions/tool-cache";
 import { createHash, randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { assetName, checkVersion, checksumOf } from "./context.js";
+import { assetName, checkVersion, checksumOf } from "./context.ts";
 
 const RELEASES = "https://github.com/squarecloudofc/cli/releases";
 
 /**
  * `latest` becomes the newest release's version. The releases page redirects
- * to it, so no GitHub API call (and no API rate limit) is involved.
+ * to it, so no GitHub API call (and no API rate limit) is involved. Unlike
+ * `fetch`, this client goes through the proxy of a self-hosted runner.
  */
 export async function resolveVersion(version: string): Promise<string> {
   if (version !== "latest") return checkVersion(version.replace(/^v/, ""));
 
-  const response = await fetch(`${RELEASES}/latest`, { redirect: "manual" });
-  const tag = response.headers.get("location")?.split("/tag/")[1];
+  const http = new HttpClient("squarecloud-action", [], { allowRedirects: false, allowRetries: true });
+  const { message } = await http.head(`${RELEASES}/latest`);
+  message.resume();
+  const tag = message.headers.location?.split("/tag/")[1];
   if (!tag) throw new Error("Could not find the latest Square Cloud CLI release.");
   return tag.replace(/^v/, "");
 }

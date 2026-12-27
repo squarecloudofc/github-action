@@ -10,12 +10,14 @@ export interface ActionInputs {
 }
 
 export function getInputs(): ActionInputs {
+  const workdir = core.getInput("workdir") || ".";
   return {
     token: core.getInput("token", { required: true }),
     command: core.getInput("command"),
     version: core.getInput("version") || "latest",
-    // Up to 2.1.2 the code read `cwd` instead of the documented `workdir`.
-    workdir: core.getInput("workdir") || core.getInput("cwd") || ".",
+    // Up to 2.1.2 the code read `cwd` instead of the documented `workdir`,
+    // which is never empty here: action.yml defaults it to ".".
+    workdir: workdir === "." ? core.getInput("cwd") || "." : workdir,
     installOnly: core.getBooleanInput("install-only"),
   };
 }
@@ -43,8 +45,11 @@ export function assetName(platform: string = os.platform(), arch: string = os.ar
   return `squarecloud_${system}_${cpu}.${system === "windows" ? "zip" : "tar.gz"}`;
 }
 
-/** Returns `version` if the CLI reads its key from SQUARECLOUD_API_KEY, added in 3.1.0. */
+/** Returns `version` if it is a full one whose CLI reads SQUARECLOUD_API_KEY, added in 3.1.0. */
 export function checkVersion(version: string): string {
+  if (!/^\d+\.\d+\.\d+(-[\w.-]+)?$/.test(version)) {
+    throw new Error(`"${version}" is not a Square Cloud CLI version. Write all three numbers, such as 3.5.0, or latest.`);
+  }
   const [major, minor] = version.split(".").map(Number);
   if (major < 3 || (major === 3 && minor < 1)) {
     throw new Error(`This action needs Square Cloud CLI 3.1.0 or later; ${version} does not read SQUARECLOUD_API_KEY.`);

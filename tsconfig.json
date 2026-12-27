@@ -5,8 +5,10 @@
     "module": "NodeNext",
     "rootDir": "./src",
     "moduleResolution": "NodeNext",
-    "sourceMap": true,
-    "outDir": "./dist",
+    // ncc bundles this JavaScript into dist/: its own TypeScript loader does not support TypeScript 7
+    "outDir": "./build",
+    // The tests run the sources as they are, so imports say `.ts`; the output says `.js`
+    "rewriteRelativeImportExtensions": true,
     "noImplicitAny": true,
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,

@@ -1,5 +1,5 @@
 name: "Square Cloud Action"
-description: "Deploy your application to Square Cloud from GitHub Actions"
+description: "Deploy to Square Cloud from GitHub Actions: Discord bots, websites and APIs, on every push, release or manual run"
 author: "richaardev"
 branding:
   icon: activity
@@ -14,7 +14,7 @@ inputs:
   version:
     required: false
     default: "latest"
-    description: "Square Cloud CLI version to install, 3.1.0 or later, for example `3.1.0`"
+    description: "Square Cloud CLI version to install, 3.1.0 or later, for example `3.5.0`"
   workdir:
     required: false
     default: "."
